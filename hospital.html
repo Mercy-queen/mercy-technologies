@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hospital patient registration</title>
+    <style>
+       *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial,sans-serif;
+
+       }
+       body{
+        background:#f0f5f8;
+        color: #263746;
+       } 
+       header{
+        background: #087e8b;
+        color: white;
+        padding: 22px;
+        text-align: center;
+       }
+       header h1{
+        margin-bottom: 8px;
+
+       }
+       nav{
+        color:white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+       }
+       nav a:hover{
+        color: b9f3f5h;
+       }
+       .container{
+        width: 92%;
+        max-width: 1100px;
+        margin: 30px auto;
+
+       }
+         .card{
+            background: white;
+            padding: 25px;
+            border-radius:12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0,0, 0,08);
+
+         }
+         h2{
+            color: #087e8b;
+            margin-bottom: 20px;
+
+         }
+         .form grid{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap:18px;
+         }
+         .form-group{
+            display: flex;
+            flex-direction: column;
+
+         }
+         .form-group label{
+            margin-bottom: 7px;
+            font-weight: bold;
+
+         }
+           input,select,textarea{
+            padding: 12px;
+            border:1px solid #ccd8df;
+            border-radius: 6px;
+            font-size: 15px;
+            width: 100%;
+
+           }
+           textarea{
+            resize: vertical;
+            min-height:90px;
+       }
+       .full-width{
+          grid-column:1/-1;
+
+       }
+       button{
+        background: #087e8b;
+        color: white;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size:15px;
+        font-weight:bold;
+
+       }
+       button:hover{
+        background: #075e68;
+
+       }
+       .delete-btn{
+        background:#d93636;
+        padding: 8px 12px;
+
+       }
+       .delete-btn:hover{
+        background: #a82020;
+
+
+       }
+       .search-box{
+          margin-bottom:15px;
+          max-width:400px;
+
+       }
+         .table-wrapper{
+            overflow-x: auto;
+         }
+         table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+
+         }
+            th,td{
+                padding: 13px;
+                text-align: left;
+                border-bottom: 1px solid #e1e8ed;
+
+            }
+            th{
+                background: #087e8b;
+                color: white;
+
+            }
+            tr:hover{
+                background: #f2fbfc;
+
+            }
+              footer{
+                background: #075e68;
+                color: white;
+                text-align: center;
+                padding: 20px;
+                margin-top: 40px;
+              }
+              @media(max-width:650px){
+                .form-grid{
+                      grid-template-columns: 1fr;
+                }
+                .full-width{
+                    grid-column: auto;
+
+                }
+                footer{
+                    background: #075e68;
+                    color: white;
+                    text-align:center;
+                    padding: 20px;
+                    margin-top:40px;
+
+
+                }
+                @media(max-widtth:650px){
+                    .form-grid{
+                        grid-template-columns: 1fr;
+                    }
+                    .full-width{
+                    grid-column:auto;
+                    }
+                    nav a{
+                        display:inline-block;
+                        margin:7px;
+
+                    }
+                }
+                
+              }
+    </style>
+
+    
+</head>
+
+
+<body>
+
+    <header>
+        <h1> 🏥MERCY HOSPITAL</h1>
+        <p>Quality health for Everything</p>
+        <p>PATIENT MANAGEMENT SYSTEM</p>
+        </header>
+        
+        <div class="container">
+            <h2>Patient Registration Form</h2>
+
+            <form id="patientForm">
+
+                <label>Patient full name</label>
+                <input type="text"id="name"
+                placeholder="Enter patient name"required>
+                
+            </form>
+            <label>Age</label>
+            <input="number"id="age"
+            placeholder="enter age"min="0"required>
+
+            <label>Gender</label>
+            <select id="gender"required>
+                <option value="">select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>other</option>
+            </select>
+            <label>Phone  number</label>
+            <input type="tel"id="phone"
+            placeholder="Enter home number"required>
+
+            <label>address</label>
+            <input type="text"id="address"
+            placeholder="Enter home address"required>
+
+            <label>Department</label>
+            <select id="department"required>
+                <option value="">select department</option>
+                <option>outpatient</option>
+                <option>inpatient</option>
+                <option>maternity</option>
+                <option>emergency</option>
+                <option>Dental</option>
+                <option>labaratory</option>
+                <option>pharmacy</option>
+            </select>
+
+            <button type="submit">
+                register patient
+            </button>
+        </form>
+        <h2>Registered patients</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Patient ID</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>action</th>
+                </tr>
+            </thead>
+
+            <tbody id="patient list"></tbody>
+        </table>
+</div>
+<footer>
+    <p>&copy;2026 MERCY HOSPITAL
+    <P>We care  About your Health</P>
+</footer>
+
+<script>
+    const form= document.getElementById("patient form");
+    const patientlist=document.getElementById("patientlist");
+
+    let patients=II;
+
+    form.addEventListener("submit",function(event){
+
+        event.preventdefault();
+
+        const patient={
+            name:document.getElementById("name").value,
+            id:document.getElementById("patientID").value,
+            age:document.getElementById("age").value,
+            gender:document.getElementById("gender").value,
+            phone:document.getElementById("Phone").value,
+            address:document.getElementById("address").value,
+            department:document.getElementById("department").value,
+
+        };
+        if(patients.some(p=>p.id===patient.id)){
+            alert("patientID already exists!");
+            return;
+        }
+        patients.push(patient);
+
+        displayPatients();
+
+        form.reset();
+
+        alert("welcome!patient succesfully registered at mercy hospital.");
+
+    });
+    function displayPatients(){
+
+        patientList.innerHTML="";
+
+        patients.foreach(function(patient,index){
+
+            const row=document.createElement("tr");
+            I
+            patient.name,
+            patient.id,
+            patient.gender,
+            patient.phone,
+            patient.department
+            I.foreach(function(value){
+
+                constcell=document.createElement("button");
+                cell.textcontent=value;
+                row.appendchild(cell);
+
+            });
+            const action=document.createElement("td");
+
+            const deletebtn=document.create("button");
+            deleteBtn.textcontent="delete";
+            deletebtn.className="delete";
+
+            deletebtn.onclick=function(){
+                patient.splice(index,1);
+                displayPatients();
+            };
+            action.appendchild(deleteBtn);
+            row.appendChild(action);
+
+            patientlist.appendchild(row);
+
+
+            });
+    }
+    
+    </script>
+
+        
+    
+</body>
+</html>
